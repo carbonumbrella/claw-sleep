@@ -1,0 +1,10 @@
+.env
+.venv/
+CREDENTIALS.md
+src/bin/
+src/obj/
+publish/
+*.user
+*.suo
+*.tmp
+sleep-tuning-log/sleepstudy-report.html

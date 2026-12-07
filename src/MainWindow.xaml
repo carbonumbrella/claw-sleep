@@ -1,0 +1,218 @@
+<Window x:Class="ClawSleep.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClawSleep"
+        Title="ClawSleep" Icon="app.ico" Width="840" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="True" UseLayoutRounding="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{DynamicResource Fg}">
+  <Border Style="{StaticResource Frame}">
+    <StackPanel Margin="20,14,20,16">
+      <Grid x:Name="TitleBar" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseDown">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="ClawSleep" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <TextBlock x:Name="HeaderStatus" Foreground="{DynamicResource Sub}" FontSize="12" Margin="12,3,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Button x:Name="CloseBtn" Grid.Column="1" Style="{StaticResource Close}" Click="CloseBtn_Click" ToolTip="{DynamicResource Str_CloseTip}"/>
+      </Grid>
+
+      <Grid Margin="0,4,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition Width="18"/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left column: profile, idle timers, wake log -->
+        <StackPanel Grid.Column="0">
+          <StackPanel Orientation="Horizontal" Margin="4,8,0,4">
+            <TextBlock Text="{DynamicResource Str_SecProfile}" Style="{StaticResource Label}" Margin="0"/>
+            <local:HelpTip Text="{DynamicResource Str_TipProfile}"/>
+          </StackPanel>
+
+          <Border CornerRadius="14" Background="{DynamicResource Card}" Padding="12,10">
+            <StackPanel>
+              <Border Style="{StaticResource SegBox}">
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="ProfPortable" Content="{DynamicResource Str_ProfPortable}" GroupName="profile" Tag="Portable" Style="{StaticResource Seg}" Checked="Profile_Checked"/>
+                  <RadioButton x:Name="ProfHibernate" Content="{DynamicResource Str_ProfHibernate}" GroupName="profile" Tag="HibernateOnly" Style="{StaticResource Seg}" Checked="Profile_Checked"/>
+                  <RadioButton x:Name="ProfSleepAll" Content="{DynamicResource Str_ProfSleepAll}" GroupName="profile" Tag="SleepEverywhere" Style="{StaticResource Seg}" Checked="Profile_Checked"/>
+                  <RadioButton x:Name="ProfCustom" Content="{DynamicResource Str_ProfCustom}" GroupName="profile" Tag="Custom" Style="{StaticResource Seg}" IsEnabled="False"/>
+                </UniformGrid>
+              </Border>
+              <TextBlock x:Name="ProfileDescription" Foreground="{DynamicResource Sub}" FontSize="11.5" TextWrapping="Wrap" Margin="2,6,2,0"/>
+            </StackPanel>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Margin="4,9,0,4">
+            <TextBlock Text="{DynamicResource Str_SecTimers}" Style="{StaticResource Label}" Margin="0"/>
+            <local:HelpTip Text="{DynamicResource Str_TipTimers}"/>
+          </StackPanel>
+
+          <Border CornerRadius="14" Background="{DynamicResource Card}" Padding="12,10">
+            <StackPanel>
+              <Border Style="{StaticResource SegBox}">
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="SrcDc" Content="{DynamicResource Str_SrcDc}" GroupName="pwrsrc" Style="{StaticResource Seg}" Checked="PowerSource_Checked"/>
+                  <RadioButton x:Name="SrcAc" Content="{DynamicResource Str_SrcAc}" GroupName="pwrsrc" Style="{StaticResource Seg}" Checked="PowerSource_Checked"/>
+                </UniformGrid>
+              </Border>
+
+              <TextBlock x:Name="SleepAfterLabel" Text="{DynamicResource Str_SleepAfter}" Foreground="{DynamicResource Sub}" FontSize="11.5" FontWeight="SemiBold" Margin="2,8,0,3"/>
+              <Border Style="{StaticResource SegBox}">
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="Slp0" Content="{DynamicResource Str_Off}" Tag="0" GroupName="slp" Style="{StaticResource Seg}" Checked="SleepTimer_Checked"/>
+                  <RadioButton x:Name="Slp300" Content="{DynamicResource Str_M5}" Tag="300" GroupName="slp" Style="{StaticResource Seg}" Checked="SleepTimer_Checked"/>
+                  <RadioButton x:Name="Slp600" Content="{DynamicResource Str_M10}" Tag="600" GroupName="slp" Style="{StaticResource Seg}" Checked="SleepTimer_Checked"/>
+                  <RadioButton x:Name="Slp1800" Content="{DynamicResource Str_M30}" Tag="1800" GroupName="slp" Style="{StaticResource Seg}" Checked="SleepTimer_Checked"/>
+                </UniformGrid>
+              </Border>
+
+              <TextBlock x:Name="HibAfterLabel" Text="{DynamicResource Str_HibAfter}" Foreground="{DynamicResource Sub}" FontSize="11.5" FontWeight="SemiBold" Margin="2,8,0,3"/>
+              <Border Style="{StaticResource SegBox}">
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="Hib0" Content="{DynamicResource Str_Off}" Tag="0" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                  <RadioButton x:Name="Hib600" Content="{DynamicResource Str_M10}" Tag="600" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                  <RadioButton x:Name="Hib1800" Content="{DynamicResource Str_M30}" Tag="1800" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                  <RadioButton x:Name="Hib3600" Content="{DynamicResource Str_H1}" Tag="3600" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                  <RadioButton x:Name="Hib7200" Content="{DynamicResource Str_H2}" Tag="7200" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                  <RadioButton x:Name="Hib10800" Content="{DynamicResource Str_H3}" Tag="10800" GroupName="hib" Style="{StaticResource Seg}" Checked="HibTimer_Checked"/>
+                </UniformGrid>
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Margin="4,9,0,4">
+            <TextBlock Text="{DynamicResource Str_SecWakeLog}" Style="{StaticResource Label}" Margin="0"/>
+            <local:HelpTip Text="{DynamicResource Str_TipWakeLog}"/>
+          </StackPanel>
+
+          <Border CornerRadius="14" Background="{DynamicResource Card}" Padding="12,8">
+            <StackPanel>
+              <TextBlock x:Name="WakeLogSummary" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap"/>
+              <TextBlock x:Name="WakeLogDetail" Foreground="{DynamicResource Sub}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+              <TextBlock x:Name="WakeLogTimerAlert" Foreground="{DynamicResource Danger}" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- Right column: protection, app settings, wake sources alert -->
+        <StackPanel Grid.Column="2">
+          <TextBlock Text="{DynamicResource Str_SecProtection}" Style="{StaticResource Label}" Margin="4,8,0,4"/>
+
+          <Border CornerRadius="14" Background="{DynamicResource Card}" Padding="12,3">
+            <StackPanel>
+              <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_BtnTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipBtn}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource SegBox}" Width="174">
+                  <UniformGrid Rows="1">
+                    <RadioButton x:Name="BtnSleep" Content="{DynamicResource Str_BtnSleep}" Tag="1" GroupName="pwrbtn" Style="{StaticResource Seg}" Checked="ButtonAction_Checked"/>
+                    <RadioButton x:Name="BtnHib" Content="{DynamicResource Str_BtnHib}" Tag="2" GroupName="pwrbtn" Style="{StaticResource Seg}" Checked="ButtonAction_Checked"/>
+                  </UniformGrid>
+                </Border>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource Border}"/>
+
+              <Grid Margin="0,6">
+                <StackPanel Orientation="Horizontal" Margin="0,0,56,0" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_NetTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipNet}"/>
+                </StackPanel>
+                <CheckBox x:Name="NetSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Checked="ProtectionSwitch_Changed" Unchecked="ProtectionSwitch_Changed"/>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource Border}"/>
+
+              <Grid Margin="0,6">
+                <StackPanel Orientation="Horizontal" Margin="0,0,56,0" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_RtcTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipRtc}"/>
+                </StackPanel>
+                <CheckBox x:Name="RtcSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Checked="ProtectionSwitch_Changed" Unchecked="ProtectionSwitch_Changed"/>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource Border}"/>
+
+              <Grid Margin="0,6">
+                <StackPanel Orientation="Horizontal" Margin="0,0,56,0" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_HybTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipHyb}"/>
+                </StackPanel>
+                <CheckBox x:Name="HybSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Checked="ProtectionSwitch_Changed" Unchecked="ProtectionSwitch_Changed"/>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource Border}"/>
+
+              <Grid Margin="0,6">
+                <StackPanel Orientation="Horizontal" Margin="0,0,56,0" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_AutostartTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipAutostart}"/>
+                </StackPanel>
+                <CheckBox x:Name="AutostartSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          Checked="AutostartSwitch_Changed" Unchecked="AutostartSwitch_Changed"/>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource Border}"/>
+
+              <Grid Margin="0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="{DynamicResource Str_LangTitle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <local:HelpTip Text="{DynamicResource Str_TipLang}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource SegBox}" Width="156">
+                  <UniformGrid Rows="1">
+                    <RadioButton x:Name="LangAuto" Content="{DynamicResource Str_LangAuto}" GroupName="uilang" Style="{StaticResource Seg}" Checked="Lang_Checked"/>
+                    <RadioButton x:Name="LangRu" Content="RU" GroupName="uilang" Style="{StaticResource Seg}" Checked="Lang_Checked"/>
+                    <RadioButton x:Name="LangEn" Content="EN" GroupName="uilang" Style="{StaticResource Seg}" Checked="Lang_Checked"/>
+                  </UniformGrid>
+                </Border>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border x:Name="WakeAlertCard" CornerRadius="14" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Danger}"
+                  BorderThickness="1" Padding="12,8" Margin="0,10,0,0" Visibility="Collapsed">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Str_WakeAlertTitle}" Foreground="{DynamicResource Danger}" FontWeight="SemiBold" FontSize="12"/>
+              <StackPanel x:Name="WakeListPanel" Margin="0,4,0,6"/>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="IgnoreWakeBtn" Content="{DynamicResource Str_IgnoreWake}" Style="{StaticResource Flat}" Margin="0,0,8,0" Click="IgnoreWakeBtn_Click"/>
+                <Button x:Name="DisableWakeBtn" Content="{DynamicResource Str_DisableWake}" Style="{StaticResource Flat}" Click="DisableWakeBtn_Click"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <Grid Margin="2,12,2,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="FooterStatus" Foreground="{DynamicResource Sub}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="2,0,10,0"/>
+        <Button x:Name="ExportBtn" Grid.Column="1" Content="{DynamicResource Str_ExportPs1}" Style="{StaticResource Flat}" Margin="0,0,8,0" Click="ExportBtn_Click"/>
+        <Button x:Name="RefreshBtn" Grid.Column="2" Content="{DynamicResource Str_Refresh}" Style="{StaticResource Flat}" Click="RefreshBtn_Click"/>
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>
